@@ -20,10 +20,18 @@ const bitmap = new Uint8Array(Math.ceil(N / 8));
 // Math.ceil(n/8)로 10억을 8로 나누어 몇개의 8비트맵이 필요한지 계산 (메모리 할당)
 
 function setBit(idx) {
+  // 1. idx가 몇 번째 바이트(배열 칸)인지 계산
+  // 2. 그 바이트 안에서 몇 번째 비트인지 계산 (idx % 8)
+  // 3. 1을 해당 비트만큼 왼쪽으로 이동 (1 << (idx % 8))
+  // 4. OR 연산(|=)으로 해당 비트만 1로 바꿔서 저장
   bitmap[Math.floor(idx / 8)] |= 1 << idx % 8;
 }
 
 function getBit(idx) {
+  // 1. 인덱스가 해당 배열에 있는가? => bitmap[Math.floor(idx / 8)]을 조회
+  // 2. 인덱스를 8비트에 저장한 값이 1번 값과 동일한가?
+  // ex) 1이 비트맵에 있다면 왼쪽값은 00000010 / 오른쪽 계산값은 00000010 으로 true
+  //     1이 비트맵에 없다면 왼쪽값은 00000000 / 오른쪽 계산값은 00000010 으로 false
   return (bitmap[Math.floor(idx / 8)] & (1 << idx % 8)) !== 0;
 }
 
